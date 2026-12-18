@@ -1,0 +1,7 @@
+# Environment
+**/*env*/
+
+
+# Files should be ignored
+**/*.zip*/
+**/*.tar*/
