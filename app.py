@@ -1,6 +1,4 @@
-
 import streamlit as st
-import kagglehub
 import pandas as pd
 import os
 
@@ -18,42 +16,25 @@ from sklearn.tree import DecisionTreeRegressor
 from sklearn.dummy import DummyRegressor
 from sklearn.base import clone
 
-# ==========================================
 # 1. LOAD DATASET
-# ==========================================
-
 @st.cache_data
 def load_data():
     try:
-        dataset = kagglehub.datasets.get_dataset(
-            "wardabilal/salary-prediction-dataset"
-        )
+        if os.path.exists("Salary_Data.csv"):
+            return pd.read_csv("Salary_Data.csv")
 
-        if hasattr(dataset, "to_pandas"):
-            return dataset.to_pandas()
+        st.error("Dataset gagal dimuat dari Kaggle Hub.")
+        return pd.DataFrame()
 
-        raise ValueError("Dataset tidak dapat dikonversi.")
-
-    except Exception:
-        try:
-            if os.path.exists("Salary_Data.csv"):
-                return pd.read_csv("Salary_Data.csv")
-
-            st.error("Dataset gagal dimuat dari Kaggle Hub.")
-            return pd.DataFrame()
-
-        except Exception as e:
-            st.error(f"Dataset loading error: {e}")
-            return pd.DataFrame()
+    except Exception as e:
+        st.error(f"Dataset loading error: {e}")
+        return pd.DataFrame()
 
 
 df = load_data()
 
 
-# ==========================================
 # 2. VALIDATE DATASET
-# ==========================================
-
 st.title("IT Salary Predictor")
 st.write("Machine Learning - Random Forest Regressor")
 
@@ -72,10 +53,7 @@ if target_col not in df.columns:
     st.stop()
 
 
-# ==========================================
 # 3. DATA PREPROCESSING
-# ==========================================
-
 # Convert salary into numeric values
 df[target_col] = pd.to_numeric(
     df[target_col].astype(str).str.replace(
@@ -159,11 +137,7 @@ model = Pipeline([
 ])
 
 
-
-# ==========================================
 # 4. MODEL COMPARISON & EVALUATION
-# ==========================================
-
 X = df_clean[feature_cols]
 y = df_clean[target_col]
 
@@ -282,10 +256,7 @@ st.caption(
 )
 
 
-# ==========================================
 # 5. PREDICTION INTERFACE
-# ==========================================
-
 st.divider()
 st.subheader("Salary Prediction")
 
@@ -326,10 +297,7 @@ with st.form("prediction_form"):
     submitted = st.form_submit_button("Predict Salary")
 
 
-# ==========================================
 # 6. PREDICTION RESULT
-# ==========================================
-
 if submitted:
 
     try:
