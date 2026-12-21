@@ -6,9 +6,9 @@
 ---
 
 ## Overview
-A mini project to predict a salary based on Age, Gender, Education Level, Job Title, and Years 
-of Experience. So based on dataset from Kaggle, this is just for an assignment and fun 
-project, especially for an learning platform to make a prediction model.
+A mini project to predict robot health by its cpu, ram, battrey usage. And also its current 
+mode. So based on dataset from Kaggle, this is just for an assignment and fun project, 
+especially for an learning platform to make a prediction model.
 
 
 ## How to run?
