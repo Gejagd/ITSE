@@ -3,5 +3,5 @@
 
 
 # Files should be ignored
-**/*.zip*/
-**/*.tar*/
+**/*zip*/
+**/*tar*/
