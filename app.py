@@ -274,7 +274,7 @@ with st.form("prediction_form"):
 
             input_data[col] = st.number_input(
                 col,
-                value=float(median_value)
+                value=int(median_value)
             )
 
         else:
