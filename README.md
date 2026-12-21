@@ -1,6 +1,6 @@
 <div align="center">
     <h1> ITSE </h1>
-    IT Salary Estimator - Mini project from one of our CS classes. 
+    Mini project from one of our CS classes. 
 </div>
 
 ---
@@ -31,9 +31,12 @@ streamlit run app.py
 So by so far, our best model were Decision Tree as the lowest MAE value than the other models, 
 and maybe the closest the dataset itself perhaps?
 
+
+
 # Citation
 ## Dataset & Attribution
-This project uses the **Advanced Signal Processing Dataset from Next-Generation AI Sensors**, created by **Emirhan Bulut (2024)** and published on Kaggle.
+This project uses the **Advanced Signal Processing Dataset from Next-Generation AI Sensors**, 
+created by **Emirhan Bulut (2024)** and published on Kaggle.
 
 **Dataset Information:**
 - **Title:** Advanced Signal Processing Dataset from Next-Generation AI Sensors
@@ -43,11 +46,14 @@ This project uses the **Advanced Signal Processing Dataset from Next-Generation 
 - **License:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
 
 **Usage in This Project:**
-The `system_states_train.csv` file is used as the primary dataset for training and evaluating the Robot System Health Classification models.
-The `system_health` column is used as the target variable, while `power_level`, `cpu_usage`, `memory_usage`, and `operational_mode` are used as input features.
+The `system_states_train.csv` file is used as the primary dataset for training and evaluating 
+the Robot System Health Classification models. The `system_health` column is used as the target 
+variable, while `power_level`, `cpu_usage`, `memory_usage`, and `operational_mode` are used as 
+input features.
 
 **Citation (APA 7th Edition):**
-Bulut, E. (2024). *Advanced Signal Processing Dataset from Next-Generation AI Sensors* [Dataset]. Kaggle. https://www.kaggle.com/emirhanai/advanced-ai-sensor-data
+Bulut, E. (2024). *Advanced Signal Processing Dataset from Next-Generation AI Sensors* [Dataset]. 
+Kaggle. https://www.kaggle.com/emirhanai/advanced-ai-sensor-data
 
 ---
 
